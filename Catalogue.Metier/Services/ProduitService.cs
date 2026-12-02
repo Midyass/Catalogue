@@ -10,7 +10,7 @@ namespace Catalogue.Metier.Services
 {
     public class ProduitService
     {
-        public readonly ProduitRepository _produitRepository;
+        private readonly ProduitRepository _produitRepository;
 
         public ProduitService(ProduitRepository produitRepository)
         {
