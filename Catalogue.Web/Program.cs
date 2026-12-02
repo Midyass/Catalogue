@@ -1,3 +1,5 @@
+using Catalogue.Data.Repositories;
+using Catalogue.Metier.Services;
 using Catalogue.Web.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +18,9 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<Catalogue.Data.CatalogueDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<ProduitRepository>();
+builder.Services.AddScoped<ProduitService>();
 
 var app = builder.Build();
 
@@ -40,7 +45,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Produit}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.MapRazorPages()

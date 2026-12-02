@@ -1,0 +1,62 @@
+@model IEnumerable<Catalogue.Data.Models.Produit>
+
+@{
+    ViewData["Title"] = "Top Rated Products";
+}
+
+<h1>Top Rated Products</h1>
+
+<p>
+    <a asp-action="Index">Back to All Products</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Prix)
+            </th>
+            <th>
+                Average Rating
+            </th>
+            <th>
+                Reviews Count
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Prix)
+            </td>
+            <td>
+                @{
+                    var avgRating = item.Avis.Count > 0 
+                        ? item.Avis.Average(a => double.TryParse(a.Note, out var note) ? note : 0).ToString("F1")
+                        : "N/A";
+                }
+                @avgRating / 5
+            </td>
+            <td>
+                @item.Avis.Count
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

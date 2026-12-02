@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Catalogue.Data\Catalogue.Data.csproj" />
+    <ProjectReference Include="..\Catalogue.Metier\Catalogue.Metier.csproj" />
   </ItemGroup>
 
 </Project>
