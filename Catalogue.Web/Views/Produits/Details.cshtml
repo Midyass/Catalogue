@@ -80,6 +80,38 @@ else
     }
     <div class="product-reviews">
         <partial name="~/Views/Produits/_ListeAvis.cshtml" />
+        <section class="panel p-3 p-md-4 mt-3" aria-labelledby="titre-nouvel-avis">
+            <h2 id="titre-nouvel-avis" class="h4">Donner mon avis</h2>
+            <form asp-controller="Avis" asp-action="Create" asp-route-id="@Model.Produit.Id"
+                  asp-fragment="titre-nouvel-avis" method="post" asp-antiforgery="true">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2" role="alert"></div>
+                <div class="row g-3">
+                    <div class="col-sm-8">
+                        <label asp-for="NouvelAvis.NomAuteur" class="form-label">Votre nom</label>
+                        <input asp-for="NouvelAvis.NomAuteur" class="form-control" autocomplete="name" maxlength="100" required />
+                        <span asp-validation-for="NouvelAvis.NomAuteur" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="NouvelAvis.Note" class="form-label">Note</label>
+                        <select asp-for="NouvelAvis.Note" class="form-select" required>
+                            <option value="">Choisir une note</option>
+                            <option value="1">★ 1 sur 5</option>
+                            <option value="2">★★ 2 sur 5</option>
+                            <option value="3">★★★ 3 sur 5</option>
+                            <option value="4">★★★★ 4 sur 5</option>
+                            <option value="5">★★★★★ 5 sur 5</option>
+                        </select>
+                        <span asp-validation-for="NouvelAvis.Note" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="NouvelAvis.Commentaire" class="form-label">Commentaire</label>
+                        <textarea asp-for="NouvelAvis.Commentaire" class="form-control" rows="4" maxlength="1000" required></textarea>
+                        <span asp-validation-for="NouvelAvis.Commentaire" class="text-danger"></span>
+                    </div>
+                </div>
+                <button class="button mt-3" type="submit">Publier mon avis</button>
+            </form>
+        </section>
     </div>
     @if (Model.Produit.IdCategorie.HasValue)
     {

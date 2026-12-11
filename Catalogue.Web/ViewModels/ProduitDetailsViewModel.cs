@@ -8,5 +8,6 @@ namespace Catalogue.Web.ViewModels
         public List<Avis> Avis { get; init; } = new();
         public double? Moyenne { get; init; }
         public int NombreAvis { get; init; }
+        public Avis NouvelAvis { get; init; } = new();
     }
 }

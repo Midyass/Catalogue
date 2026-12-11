@@ -370,10 +370,11 @@ if (facettes && document.querySelector(".shop-results")) {
         return ok;
       });
       visibles.sort((a, b) => {
-        if (valeurs.tri.startsWith("prix"))
+        if (valeurs.tri === "prix_asc" || valeurs.tri === "prix_desc")
           return (
             (Number(a.dataset.price) - Number(b.dataset.price)) *
-            (valeurs.tri === "prixDesc" ? -1 : 1)
+            (valeurs.tri === "prix_desc" ? -1 : 1) ||
+            a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent, "fr")
           );
         return (
           a
@@ -381,7 +382,7 @@ if (facettes && document.querySelector(".shop-results")) {
             .textContent.localeCompare(
               b.querySelector("h3").textContent,
               "fr",
-            ) * (valeurs.tri === "nomDesc" ? -1 : 1)
+            ) * (valeurs.tri === "nom_desc" ? -1 : 1)
         );
       });
       if (grille) grille.append(...visibles);
@@ -429,6 +430,9 @@ if (facettes && document.querySelector(".shop-results")) {
     }
     function relire() {
       const hash = new URLSearchParams(location.hash.slice(1));
+      const ancienTri = { prixAsc: "prix_asc", prixDesc: "prix_desc", nomDesc: "nom_desc" };
+      const tri = hash.get("tri");
+      if (Object.hasOwn(ancienTri, tri)) hash.set("tri", ancienTri[tri]);
       champs.forEach(
         (champ) => (facettes.elements[champ].value = hash.get(champ) || ""),
       );
