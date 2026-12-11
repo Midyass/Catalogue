@@ -1,0 +1,73 @@
+@{
+    var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    bool categories = controleur == "Categories";
+    bool avis = controleur == "Avis";
+    bool synthese = controleur == "Produits" && action == "Index" && Context.Request.Query["vue"] == "synthese";
+    string rubrique = synthese ? "Vue d’ensemble" : categories ? "Catégories" : "Produits";
+    string titre = ViewData["Title"]?.ToString() ?? rubrique;
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@titre · Circuit Gestion</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/shared.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-site">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <aside id="admin-menu" class="admin-sidebar" aria-label="Navigation de gestion">
+        <a class="admin-brand" asp-controller="Produits" asp-action="Index" asp-route-vue="synthese">
+            <span class="admin-symbol"><partial name="_CircuitIcon" model="@("brand")" /></span>
+            <span>Circuit Gestion<small>Administration du catalogue</small></span>
+        </a>
+        <nav aria-label="Sections de gestion" class="admin-nav">
+            <a asp-controller="Produits" asp-action="Index" asp-route-vue="synthese" class="@(synthese ? "is-active" : null)" aria-current="@(synthese ? "page" : null)">
+                <partial name="_CircuitIcon" model="@("panel")" /> Vue d’ensemble
+            </a>
+            <a asp-controller="Produits" asp-action="Index" class="@(!categories && !synthese ? "is-active" : null)" aria-current="@(!categories && !synthese ? "true" : null)">
+                <partial name="_CircuitIcon" model="@("product")" /> Produits
+            </a>
+            <a asp-controller="Categories" asp-action="Index" class="@(categories ? "is-active" : null)" aria-current="@(categories ? "true" : null)">
+                <partial name="_CircuitIcon" model="@("category")" /> Catégories
+            </a>
+        </nav>
+    </aside>
+    <div class="admin-frame">
+        <header class="admin-topbar">
+            <div class="admin-wrap admin-topbar-inner">
+                <button class="menu-toggle" type="button" data-admin-toggle aria-controls="admin-menu" aria-label="Afficher ou masquer le menu de gestion">
+                    <partial name="_CircuitIcon" model="@("panel")" />
+                </button>
+                <nav class="crumbs" aria-label="Fil d’Ariane">
+                    <a asp-controller="Produits" asp-action="Index" asp-route-vue="synthese">Gestion</a><span aria-hidden="true">/</span>
+                    @if (action == "Index")
+                    {
+                        <span aria-current="page">@rubrique</span>
+                    }
+                    else
+                    {
+                        <a asp-controller="@(categories ? "Categories" : "Produits")" asp-action="Index">@rubrique</a><span aria-hidden="true">/</span>
+                        <span aria-current="page">@(avis ? "Avis" : titre)</span>
+                    }
+                </nav>
+                <a class="button button-outline button-small" asp-controller="Home" asp-action="Index">Voir la boutique <partial name="_CircuitIcon" model="@("external")" /></a>
+                <span class="admin-account" aria-label="Profil de démonstration" title="Profil de démonstration"><partial name="_CircuitIcon" model="@("account")" /></span>
+            </div>
+        </header>
+        <main id="contenu" class="admin-wrap admin-content">
+            @if (TempData["Message"] is string message)
+            {
+                <div class="alert alert-success" role="status">@message</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+    <partial name="_CatalogueScripts" />
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

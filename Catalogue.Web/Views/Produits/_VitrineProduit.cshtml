@@ -1,0 +1,30 @@
+@using Catalogue.Web.ViewModels
+@model ProduitVitrineViewModel
+@{
+    var produit = Model.Produit;
+    var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+}
+<article class="product-card" data-id="@produit.Id" data-category="@produit.IdCategorie">
+    <a asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id">
+        <partial name="_ProductImage" model="produit" />
+        <div class="product-card-body">
+            <p class="product-category">@produit.Categorie?.Name</p>
+            <h2 class="product-card-name">@produit.Name</h2>
+            <p class="product-card-price">@produit.Prix.ToString("N2", formatFr)&nbsp;MAD</p>
+        </div>
+    </a>
+    <div class="product-card-actions">
+        <p class="product-rating">
+            <partial name="_Etoiles" model="Model.Moyenne" />
+            <span>@Model.NombreAvis avis</span>
+        </p>
+        <form asp-controller="Panier" asp-action="Ajouter" method="post" asp-antiforgery="true">
+            <input type="hidden" name="produitId" value="@produit.Id" />
+            <input type="hidden" name="quantite" value="1" />
+            <button class="button button-outline button-small" type="submit" aria-label="Ajouter @produit.Name au panier">
+                <partial name="_CircuitIcon" model="@("cart")" /> <span>Ajouter<span class="card-add-label"> au panier</span></span>
+            </button>
+        </form>
+        <a class="card-details" asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id" aria-label="Voir la fiche de @produit.Name">Voir la fiche</a>
+    </div>
+</article>

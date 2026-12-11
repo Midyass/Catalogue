@@ -1,8 +1,43 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Accueil";
 }
+<section class="shop-hero editorial-grid" aria-labelledby="titre-accueil">
+    <div class="shop-hero-copy">
+        <h1 id="titre-accueil">Votre bureau, bien équipé.</h1>
+        <p class="hero-description">Du premier écran à la dernière touche, trouvez les appareils et les accessoires qui composent votre espace de travail.</p>
+        <a class="button" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Explorer la boutique</a>
+    </div>
+    <figure class="shop-hero-media">
+        <img src="~/images/circuit-hero.webp" asp-append-version="true" width="1536" height="1024" alt="" fetchpriority="high" />
+    </figure>
+</section>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div data-home-collection="@Url.Action("Index", "Produits", new { mode = "boutique" })">
+    <section class="home-section" aria-labelledby="univers-titre">
+        <div class="section-heading"><h2 id="univers-titre">Parcourir par catégorie</h2></div>
+        <nav class="home-categories" aria-label="Catégories" data-home-categories>
+            <a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique" asp-fragment="univers">Toutes les catégories</a>
+        </nav>
+    </section>
+    <section class="home-section" aria-labelledby="selection-titre" data-featured hidden>
+        <div class="section-heading">
+            <h2 id="selection-titre">À découvrir</h2>
+            <div class="rail-controls">
+                <button type="button" data-direction="-1" aria-label="Produits précédents" aria-controls="selection">←</button>
+                <button type="button" data-direction="1" aria-label="Produits suivants" aria-controls="selection">→</button>
+            </div>
+        </div>
+        <div id="selection" class="collection-rail" tabindex="0" aria-label="Sélection de produits" role="region"></div>
+    </section>
+    <section class="home-section" aria-labelledby="autres-titre">
+        <div class="section-heading"><h2 id="autres-titre">Dans la boutique</h2>
+            <a class="text-action" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Tout voir</a>
+        </div>
+        <div class="product-grid" data-home-grid></div>
+        <p data-collection-status role="status"></p>
+    </section>
 </div>
+<section class="store-guide" aria-label="Services de la boutique">
+    <div><partial name="_CircuitIcon" model="@("search")" /><div><h2>Recherche par budget</h2><p>Affinez la sélection par prix et par catégorie.</p></div></div>
+    <div><partial name="_CircuitIcon" model="@("cart")" /><div><h2>Panier sans compte</h2><p>Ajustez vos quantités et consultez le total en dirhams.</p></div></div>
+</section>

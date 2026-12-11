@@ -1,0 +1,30 @@
+@model Catalogue.Data.Models.Produit
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Supprimer le produit";
+    var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+}
+<header class="form-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="admin-form admin-form-compact" asp-controller="Produits" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post" asp-antiforgery="true">
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+    <div class="panel admin-confirm">
+        <span class="confirm-icon"><partial name="_CircuitIcon" model="@("warning")" /></span>
+        <div>
+            <p class="mb-0">La suppression de ce produit et de ses avis est définitive.</p>
+            <dl class="confirm-data">
+                <dt>Nom</dt>
+                <dd>@Model.Name</dd>
+                <dt>Description</dt>
+                <dd class="preserve-lines">@Model.Description</dd>
+                <dt>Catégorie</dt>
+                <dd>@(Model.Categorie?.Name ?? "Sans catégorie")</dd>
+                <dt>Prix</dt>
+                <dd>@Model.Prix.ToString("N2", formatFr)&nbsp;MAD</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="form-actions">
+        <a class="button button-outline" asp-controller="Produits" asp-action="Index">Annuler</a>
+        <button class="button button-danger" type="submit">Supprimer</button>
+    </div>
+</form>

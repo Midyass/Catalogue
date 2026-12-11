@@ -1,0 +1,19 @@
+@model Catalogue.Data.Models.Produit
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Ajouter un produit";
+}
+<header class="form-heading">
+    <h1>@ViewData["Title"]</h1>
+    <p>Renseignez les informations qui apparaîtront sur la fiche produit.</p>
+</header>
+<form class="admin-form" asp-controller="Produits" asp-action="Create" method="post" asp-antiforgery="true">
+    <partial name="_ChampsProduit" />
+    <div class="form-actions">
+        <a class="button button-outline" asp-controller="Produits" asp-action="Index">Annuler</a>
+        <button class="button" type="submit">Enregistrer</button>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

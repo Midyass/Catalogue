@@ -11,7 +11,7 @@ namespace Catalogue.Data.Models
 
         [Required(ErrorMessage = "Le nom est obligatoire")]
         [StringLength(100)]
-        public string Name { get; set; }
+        public string Name { get; set; } = "";
 
         public ICollection<Produit> Produits { get; set; } = new List<Produit>();
 

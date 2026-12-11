@@ -1,0 +1,57 @@
+@using Catalogue.Web.ViewModels
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using System.Globalization
+@model ProduitsIndexViewModel
+@{
+    var produits = Model.Produits;
+    var categories = ((IEnumerable<SelectListItem>)ViewBag.Categories).ToList();
+    var groupes = produits.ToLookup(p => p.IdCategorie?.ToString());
+    var fr = CultureInfo.GetCultureInfo("fr-FR");
+    string Prix(double valeur) => valeur.ToString("N2", fr) + " MAD";
+}
+<header class="admin-heading">
+    <div><h1>Vue d’ensemble</h1><p>Composition et prix du catalogue Circuit.</p></div>
+    <a class="button" asp-controller="Produits" asp-action="Create"><partial name="_CircuitIcon" model="@("plus")" /> Ajouter un produit</a>
+</header>
+<dl class="metric-strip">
+    <div><dt>Produits</dt><dd>@produits.Count</dd></div>
+    <div><dt>Catégories</dt><dd>@categories.Count</dd></div>
+    <div><dt>Prix moyen</dt><dd>@(produits.Count > 0 ? Prix(produits.Average(p => p.Prix)) : "—")</dd></div>
+</dl>
+<div class="dashboard-grid">
+    <section class="panel dashboard-panel" aria-labelledby="repartition">
+        <h2 id="repartition">Produits par catégorie</h2>
+        @foreach (var categorie in categories)
+        {
+            int nombre = groupes[categorie.Value].Count();
+            <a class="distribution-row" data-category-key="@categorie.Value" data-count="@nombre" asp-controller="Produits" asp-action="Index" asp-route-categorieId="@categorie.Value">
+                <span>@categorie.Text</span><strong>@nombre sur @produits.Count</strong>
+                <progress aria-hidden="true" max="@Math.Max(1, produits.Count)" value="@nombre"></progress>
+            </a>
+        }
+        @if (groupes[null].Any()) { <p>Sans catégorie : @groupes[null].Count()</p> }
+        <a class="dashboard-action" asp-controller="Categories" asp-action="Create">Ajouter une catégorie</a>
+    </section>
+    <section class="panel dashboard-panel" aria-labelledby="prix-catalogue">
+        <h2 id="prix-catalogue">Échelle des prix</h2>
+        @if (produits.Count > 0)
+        {
+            var ordre = produits.OrderBy(p => p.Prix).ToList();
+            foreach (var extremum in new[] { (Label: "Prix minimum", Produit: ordre.First()), (Label: "Prix maximum", Produit: ordre.Last()) })
+            {
+                <div class="price-example">
+                    <partial name="_ProductImage" model="extremum.Produit" />
+                    <div><small>@extremum.Label</small><strong>@Prix(extremum.Produit.Prix)</strong>
+                        <a asp-controller="Produits" asp-action="Details" asp-route-mode="gestion" asp-route-id="@extremum.Produit.Id">@extremum.Produit.Name</a>
+                    </div>
+                </div>
+            }
+        }
+        else { <p>Les prix apparaîtront avec le premier produit.</p> }
+    </section>
+</div>
+<section class="panel admin-workspace dashboard-list">
+    <div class="section-heading"><h2>Aperçu des produits</h2><a asp-controller="Produits" asp-action="Index">Tous les produits</a></div>
+    @if (produits.Count > 0) { <partial name="_TableProduits" model="produits.OrderByDescending(p => p.Id).Take(5).ToList()" /> }
+    else { <p class="empty-state">Le catalogue est vide.</p> }
+</section>

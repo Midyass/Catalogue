@@ -1,6 +1,12 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = "Confidentialité";
 }
-<h1>@ViewData["Title"]</h1>
-
-<p>Use this page to detail your site's privacy policy.</p>
+<nav class="crumbs" aria-label="Fil d’Ariane">
+    <a asp-controller="Home" asp-action="Index">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Confidentialité</span>
+</nav>
+<article class="shop-prose">
+    <h1>Confidentialité</h1>
+    <h2 class="h4 mt-4">Les avis sur les produits</h2>
+    <p>Le nom affiché, la note et le commentaire des avis déjà publiés apparaissent sur la fiche du produit.</p>
+    <a class="text-action" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Retour au catalogue <partial name="_CircuitIcon" model="@("arrow")" /></a>
+</article>

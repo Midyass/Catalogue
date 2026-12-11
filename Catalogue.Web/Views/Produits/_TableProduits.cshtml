@@ -1,0 +1,42 @@
+@model IReadOnlyList<Catalogue.Data.Models.Produit>
+@{
+    var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+}
+<table class="admin-table" role="table">
+    <thead role="rowgroup">
+        <tr role="row">
+            <th scope="col" role="columnheader">Produit</th>
+            <th scope="col" role="columnheader">Catégorie</th>
+            <th scope="col" role="columnheader" class="table-end">Prix</th>
+            <th scope="col" role="columnheader" class="table-end"><span class="visually-hidden">Actions</span></th>
+        </tr>
+    </thead>
+    <tbody role="rowgroup">
+        @foreach (var produit in Model)
+        {
+            <tr role="row">
+                <th scope="row" role="rowheader">
+                    <div class="table-product">
+                        <partial name="_ProductImage" model="produit" />
+                        <a asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id" asp-route-mode="gestion">@produit.Name</a>
+                    </div>
+                </th>
+                <td role="cell"><span class="badge-soft">@(produit.Categorie?.Name ?? "Sans catégorie")</span></td>
+                <td role="cell" class="table-end table-price">@produit.Prix.ToString("N2", formatFr)&nbsp;MAD</td>
+                <td role="cell" class="actions-cell">
+                    <div class="dropdown">
+                        <button class="row-menu" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions pour @produit.Name">
+                            <partial name="_CircuitIcon" model="@("more")" />
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id" asp-route-mode="gestion">Voir</a></li>
+                            <li><a class="dropdown-item" asp-controller="Produits" asp-action="Edit" asp-route-id="@produit.Id">Modifier</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item danger-link" asp-controller="Produits" asp-action="Delete" asp-route-id="@produit.Id">Supprimer</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

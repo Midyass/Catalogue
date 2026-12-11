@@ -1,0 +1,87 @@
+@using Catalogue.Metier.Services
+@using Catalogue.Web.ViewModels
+@model PanierViewModel
+@{
+    ViewData["Title"] = "Panier";
+    var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+}
+<nav class="crumbs" aria-label="Fil d’Ariane">
+    <a asp-controller="Home" asp-action="Index">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Panier</span>
+</nav>
+<header class="shop-heading editorial-grid">
+    <h1>Votre panier</h1>
+    <p>@Model.QuantiteTotale @(Model.QuantiteTotale == 1 ? "article" : "articles")</p>
+</header>
+
+@if (TempData["ErreurPanier"] is string erreur)
+{
+    <div class="alert alert-danger mt-3" role="alert">@erreur</div>
+}
+@if (TempData["InfoPanier"] is string message)
+{
+    <div class="alert alert-success mt-3" role="status">@message</div>
+}
+
+@if (Model.Lignes.Count == 0)
+{
+    <section class="panel empty-state mt-4" aria-labelledby="panier-vide">
+        <h2 id="panier-vide" class="h4">Votre panier est vide</h2>
+        <p>Retrouvez les produits disponibles dans le catalogue.</p>
+        <a class="button" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Continuer mes achats</a>
+    </section>
+}
+else
+{
+    <div class="cart-layout">
+        <section aria-label="Articles du panier">
+            @foreach (var ligne in Model.Lignes)
+            {
+                <article class="cart-line">
+                    @if (ligne.Produit != null)
+                    {
+                        <partial name="_ProductImage" model="ligne.Produit" />
+                    }
+                    <div class="cart-line-content">
+                        <h2><a asp-controller="Produits" asp-action="Details" asp-route-id="@ligne.ProduitId">@ligne.NomProduit</a></h2>
+                        <p class="cart-unit-price">@ligne.PrixUnitaire.ToString("N2", formatFr)&nbsp;MAD <span>l’unité</span></p>
+                        <form class="cart-update" asp-controller="Panier" asp-action="ModifierQuantite" method="post" asp-antiforgery="true">
+                            <input type="hidden" name="produitId" value="@ligne.ProduitId" />
+                            <button class="button button-outline button-small cart-update-submit" type="submit" name="variation" value="0">Mettre à jour</button>
+                            <div class="quantity-selector">
+                                <button class="button button-outline" type="submit" name="variation" value="-1"
+                                        aria-label="Diminuer la quantité de @ligne.NomProduit" disabled="@(ligne.Quantite == 1)">−</button>
+                                <input class="form-control" type="number" name="quantite" value="@ligne.Quantite"
+                                       min="1" max="@PanierService.QuantiteMaximale" required aria-label="Quantité de @ligne.NomProduit" />
+                                <button class="button button-outline" type="submit" name="variation" value="1"
+                                        aria-label="Augmenter la quantité de @ligne.NomProduit" disabled="@(ligne.Quantite == PanierService.QuantiteMaximale)">+</button>
+                            </div>
+                        </form>
+                        <form asp-controller="Panier" asp-action="Retirer" method="post" asp-antiforgery="true">
+                            <input type="hidden" name="produitId" value="@ligne.ProduitId" />
+                            <button class="cart-text-button" type="submit">Retirer</button>
+                        </form>
+                    </div>
+                    <p class="cart-line-total"><span>Sous-total</span><strong class="cart-subtotal">@ligne.SousTotal.ToString("N2", formatFr)&nbsp;MAD</strong></p>
+                </article>
+            }
+        </section>
+        <aside class="panel cart-summary" aria-labelledby="recapitulatif">
+            <h2 id="recapitulatif" class="h4">Récapitulatif</h2>
+            <dl>
+                <div><dt>Quantité totale</dt><dd id="quantite-totale">@Model.QuantiteTotale</dd></div>
+                <div><dt>Total du panier</dt><dd id="total-panier">@Model.Total.ToString("N2", formatFr)&nbsp;MAD</dd></div>
+            </dl>
+            <button class="button" type="button" data-dialog="commande" aria-haspopup="dialog">Passer commande</button>
+            <a class="button button-outline mt-2" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Continuer mes achats</a>
+            <form asp-controller="Panier" asp-action="Vider" method="post" asp-antiforgery="true">
+                <button class="cart-text-button" type="submit">Vider le panier</button>
+            </form>
+        </aside>
+    </div>
+    <dialog id="commande" class="shop-dialog" aria-labelledby="commande-titre">
+        <div class="dialog-heading"><h2 id="commande-titre">Aperçu de commande</h2><button class="dialog-close" type="button" data-close aria-label="Fermer">×</button></div>
+        <p>@Model.QuantiteTotale @(Model.QuantiteTotale == 1 ? "article" : "articles") pour <strong>@Model.Total.ToString("N2", formatFr)&nbsp;MAD</strong>.</p>
+        <p>Le paiement et la validation de commande seront disponibles dans une prochaine version.</p>
+        <button class="button" type="button" data-close>Revenir au panier</button>
+    </dialog>
+}

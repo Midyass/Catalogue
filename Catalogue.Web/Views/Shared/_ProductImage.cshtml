@@ -1,0 +1,28 @@
+@model Catalogue.Data.Models.Produit
+@{
+    string? image = Model.Image?.Trim();
+    string? source = null;
+    if (!string.IsNullOrEmpty(image))
+    {
+        if (Url.IsLocalUrl(image))
+        {
+            source = Url.Content(image);
+        }
+        else if (Uri.TryCreate(image, UriKind.Absolute, out var adresse)
+            && adresse.Scheme is "https" or "http")
+        {
+            source = adresse.AbsoluteUri;
+        }
+        else if (!image.Contains(':') && Url.IsLocalUrl("~/" + image))
+        {
+            source = Url.Content("~/" + image);
+        }
+    }
+}
+<div class="product-media">
+    <span class="media-placeholder"><partial name="_CircuitIcon" model="@("photo")" /><span>Visuel indisponible</span></span>
+    @if (source != null)
+    {
+        <img src="@source" alt="@Model.Name" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-product-image />
+    }
+</div>

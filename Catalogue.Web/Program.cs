@@ -20,7 +20,21 @@ builder.Services.AddDbContext<Catalogue.Data.CatalogueDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<ProduitRepository>();
+builder.Services.AddScoped<CategorieRepository>();
+builder.Services.AddScoped<AvisRepository>();
 builder.Services.AddScoped<ProduitService>();
+builder.Services.AddScoped<CategorieService>();
+builder.Services.AddScoped<AvisService>();
+builder.Services.AddScoped<PanierService>();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(
+    options =>
+    {
+        options.IdleTimeout = TimeSpan.FromMinutes(30);
+        options.Cookie.HttpOnly = true;
+        options.Cookie.IsEssential = true;
+    }
+ );
 
 var app = builder.Build();
 
@@ -39,16 +53,29 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseSession();
 
 app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Produit}/{action=Index}/{id?}")
+    pattern: "{controller=Produits}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-app.MapRazorPages()
-   .WithStaticAssets();
+app.MapControllerRoute(
+    name: "produit",
+    pattern: "Produit/{action=Index}/{id?}",
+    defaults: new { controller = "Produits" })
+    .WithStaticAssets();
+
+app.MapControllerRoute(
+    name: "category",
+    pattern: "Category/{action=Index}/{id?}",
+    defaults: new { controller = "Categories" })
+    .WithStaticAssets();
+
 
 app.Run();

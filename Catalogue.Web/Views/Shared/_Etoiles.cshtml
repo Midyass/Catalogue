@@ -1,0 +1,11 @@
+@model double?
+@{
+    var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+    var formatCss = System.Globalization.CultureInfo.InvariantCulture;
+    string libelle = Model.HasValue ? $"Note de {Model.Value.ToString("0.0", formatFr)} sur 5" : "Aucune note";
+    string remplissage = ((Model ?? 0) * 20).ToString("0.#", formatCss);
+}
+<span class="rating-stars" role="img" aria-label="@libelle">
+    <span aria-hidden="true">☆☆☆☆☆</span>
+    <span aria-hidden="true" class="rating-stars-filled" style="width: @(remplissage)%">★★★★★</span>
+</span>

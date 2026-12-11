@@ -1,0 +1,23 @@
+@model Catalogue.Data.Models.Categorie
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Supprimer la catégorie";
+}
+<header class="form-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="admin-form admin-form-compact" asp-controller="Categories" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post" asp-antiforgery="true">
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+    <div class="panel admin-confirm">
+        <span class="confirm-icon"><partial name="_CircuitIcon" model="@("warning")" /></span>
+        <div>
+            <p class="mb-0">La suppression de cette catégorie est définitive.</p>
+            <dl class="confirm-data">
+                <dt>Catégorie</dt>
+                <dd>@Model.Name</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="form-actions">
+        <a class="button button-outline" asp-controller="Categories" asp-action="Index">Annuler</a>
+        <button class="button button-danger" type="submit">Supprimer</button>
+    </div>
+</form>

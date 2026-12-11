@@ -1,0 +1,111 @@
+@using Catalogue.Web.ViewModels
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model ProduitsIndexViewModel
+@{
+    bool boutique = Context.Request.Query["mode"] == "boutique";
+    bool tableau = !boutique && Context.Request.Query["vue"] == "synthese";
+    double plafond = 0;
+    bool budgetActif = boutique && double.TryParse(Context.Request.Query["budget"], System.Globalization.NumberStyles.AllowDecimalPoint,
+        System.Globalization.CultureInfo.InvariantCulture, out plafond) && plafond >= 0 && double.IsFinite(plafond);
+    var produitsAffiches = Model.Produits.AsEnumerable();
+    if (budgetActif)
+    {
+        produitsAffiches = produitsAffiches.Where(p => p.Prix <= plafond);
+    }
+    var resultatsPage = produitsAffiches.ToList();
+    bool filtreActif = budgetActif || !string.IsNullOrWhiteSpace(Model.Recherche) || Model.CategorieId.HasValue || !string.IsNullOrEmpty(Model.Tri);
+    Layout = boutique ? "_ShopLayout" : "_AdminLayout";
+    ViewData["Title"] = boutique ? "Boutique" : tableau ? "Vue d’ensemble" : "Produits";
+    ViewData["Boutique"] = boutique;
+    ViewData["FiltreActif"] = filtreActif;
+    string resultats = resultatsPage.Count == 1 ? "produit affiché" : "produits affichés";
+}
+
+@if (boutique)
+{
+    <nav class="crumbs" aria-label="Fil d’Ariane">
+        <a asp-controller="Home" asp-action="Index">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Boutique</span>
+    </nav>
+    <header class="shop-heading editorial-grid">
+        <h1>La boutique</h1>
+        <p>Informatique, audio et accessoires pour composer votre équipement.</p>
+    </header>
+    <nav id="univers" class="category-rail" aria-label="Catégories du catalogue">
+        <a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique" asp-route-recherche="@Model.Recherche"
+           asp-route-tri="@Model.Tri" asp-route-budget="@Context.Request.Query["budget"]" aria-current="@(Model.CategorieId == null ? "true" : null)">Tous les produits</a>
+        @if (ViewBag.Categories is IEnumerable<SelectListItem> categories)
+        {
+            foreach (var categorie in categories)
+            {
+                <a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique" asp-route-categorieId="@categorie.Value"
+                   asp-route-recherche="@Model.Recherche" asp-route-tri="@Model.Tri" asp-route-budget="@Context.Request.Query["budget"]"
+                   aria-current="@(Model.CategorieId?.ToString() == categorie.Value ? "true" : null)">@categorie.Text</a>
+            }
+        }
+    </nav>
+    <div>
+        <details class="catalogue-options" open>
+            <summary>Filtres et tri</summary>
+            <partial name="_FiltresCatalogue" />
+        </details>
+        <section class="shop-results" aria-label="Produits du catalogue">
+            <p class="results-count">@resultatsPage.Count @resultats</p>
+            @if (resultatsPage.Count == 0)
+            {
+                <div class="panel empty-state">
+                    <h2 class="h4">Aucun produit</h2>
+                    <p>@(filtreActif ? "Essayez un autre mot-clé ou changez de catégorie." : "Le catalogue ne contient pas encore de produits.")</p>
+                    @if (filtreActif) { <a class="text-action" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Afficher tous les produits</a> }
+                </div>
+            }
+            else
+            {
+                <div class="product-grid">
+                    @foreach (var produit in resultatsPage)
+                    {
+                        var note = Model.Notes.GetValueOrDefault(produit.Id);
+                        <partial name="_VitrineProduit" model="new ProduitVitrineViewModel(produit, note.Moyenne, note.NombreAvis)" />
+                    }
+                </div>
+            }
+        </section>
+    </div>
+}
+else if (tableau && !filtreActif)
+{
+    <partial name="_Synthese" model="Model" />
+}
+else
+{
+    <header class="admin-heading">
+        <div>
+            @if (Model.CategorieId.HasValue && ViewBag.Categories is IEnumerable<SelectListItem> choix)
+            {
+                var nom = choix.FirstOrDefault(c => c.Value == Model.CategorieId.ToString())?.Text;
+                <h1 class="mb-1">@(nom ?? "Produits")</h1>
+                <a asp-controller="Categories" asp-action="Index">Retour aux catégories</a>
+            }
+            else
+            {
+                <h1 class="mb-1">Produits</h1>
+                <p>Consultez et modifiez les fiches du catalogue.</p>
+            }
+        </div>
+        <a class="button" asp-controller="Produits" asp-action="Create"><partial name="_CircuitIcon" model="@("plus")" /> Ajouter un produit</a>
+    </header>
+    <section class="panel admin-workspace" aria-label="Liste des produits">
+        <partial name="_FiltresCatalogue" />
+        <p class="admin-result-count">@Model.Produits.Count @resultats</p>
+        @if (Model.Produits.Count == 0)
+        {
+            <div class="empty-state">
+                <h2 class="h5">Aucun produit</h2>
+                <p>@(filtreActif ? "Aucun résultat ne correspond aux filtres." : "Ajoutez un produit pour commencer à remplir le catalogue.")</p>
+            </div>
+        }
+        else
+        {
+            <partial name="_TableProduits" model="Model.Produits" />
+        }
+    </section>
+}
