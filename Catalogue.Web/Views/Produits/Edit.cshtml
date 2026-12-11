@@ -1,0 +1,20 @@
+@model Catalogue.Data.Models.Produit
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Modifier le produit";
+}
+<header class="form-heading">
+    <h1>@ViewData["Title"]</h1>
+    <p>Mettez à jour les informations affichées dans le catalogue.</p>
+</header>
+<form class="admin-form" asp-controller="Produits" asp-action="Edit" asp-route-id="@Model.Id" method="post" asp-antiforgery="true">
+    <input asp-for="Id" type="hidden" />
+    <partial name="_ChampsProduit" />
+    <div class="form-actions">
+        <a class="button button-outline" asp-controller="Produits" asp-action="Index">Annuler</a>
+        <button class="button" type="submit">Modifier</button>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

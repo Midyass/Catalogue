@@ -1,0 +1,125 @@
+@using Catalogue.Web.ViewModels
+@using Catalogue.Metier.Services
+@model ProduitDetailsViewModel
+@{
+    bool gestion = Context.Request.Query["mode"] == "gestion";
+    Layout = gestion ? "_AdminLayout" : "_ShopLayout";
+    ViewData["Title"] = Model.Produit.Name;
+    ViewData["Gestion"] = gestion;
+    var lignes = (Model.Produit.Description ?? "").Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+    var specifications = lignes.Where(l => l.IndexOf(" : ", StringComparison.Ordinal) > 0).Select(l => l.Split(" : ", 2)).ToArray();
+    var presentation = string.Join("\n", lignes.Where(l => !l.Contains(" : ")));
+    var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+}
+
+@if (gestion)
+{
+    <header class="admin-heading">
+        <h1 class="mb-0">@Model.Produit.Name</h1>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="button button-outline" asp-controller="Produits" asp-action="Index">Retour aux produits</a>
+            <a class="button" asp-controller="Produits" asp-action="Edit" asp-route-id="@Model.Produit.Id">Modifier</a>
+        </div>
+    </header>
+    <div class="panel admin-detail">
+        <partial name="_ProductImage" model="Model.Produit" />
+        <dl>
+            <dt>Catégorie</dt>
+            <dd>@(Model.Produit.Categorie?.Name ?? "Sans catégorie")</dd>
+            <dt>Prix</dt>
+            <dd>@Model.Produit.Prix.ToString("N2", formatFr)&nbsp;MAD</dd>
+            <dt>Description</dt>
+            <dd class="preserve-lines">@Model.Produit.Description</dd>
+        </dl>
+    </div>
+    <partial name="~/Views/Produits/_ListeAvis.cshtml" />
+}
+else
+{
+    <nav class="crumbs" aria-label="Fil d’Ariane">
+        <a asp-controller="Home" asp-action="Index">Accueil</a><span aria-hidden="true">/</span>
+        <a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Catalogue</a><span aria-hidden="true">/</span>
+        <span aria-current="page">@Model.Produit.Name</span>
+    </nav>
+    <section class="shop-product" aria-labelledby="titre-produit">
+        <partial name="_ProductImage" model="Model.Produit" />
+        <div class="shop-product-info">
+            @if (Model.Produit.Categorie != null)
+            {
+                <a class="badge-soft" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique"
+                   asp-route-categorieId="@Model.Produit.Categorie.Id">@Model.Produit.Categorie.Name</a>
+            }
+            <partial name="_MarqueProduit" model="Model.Produit" /><h1 id="titre-produit">@Model.Produit.Name</h1>
+            @if (Model.NombreAvis > 0) { <p class="product-rating">
+                <partial name="_Etoiles" model="Model.Moyenne" />
+                <a href="#titre-avis">@Model.NombreAvis avis</a>
+            </p> }
+            <p class="shop-price">@Model.Produit.Prix.ToString("N2", formatFr)&nbsp;MAD</p>
+            <form class="product-cart-form" asp-controller="Panier" asp-action="Ajouter" method="post" asp-antiforgery="true">
+                <input type="hidden" name="produitId" value="@Model.Produit.Id" />
+                <label class="form-label" for="quantite-produit">Quantité</label>
+                <div class="product-cart-controls">
+                    <div class="quantity-selector" data-quantity-selector>
+                        <button class="button button-outline" type="button" data-step="down" aria-label="Diminuer la quantité">−</button>
+                        <input class="form-control" id="quantite-produit" type="number" name="quantite" value="1" min="1"
+                               max="@PanierService.QuantiteMaximale" required />
+                        <button class="button button-outline" type="button" data-step="up" aria-label="Augmenter la quantité">+</button>
+                    </div>
+                    <button class="button" type="submit"><partial name="_CircuitIcon" model="@("cart")" /> Ajouter au panier</button>
+                </div>
+            </form>
+            <div class="product-description">
+                <h2>Description</h2><p class="preserve-lines mb-0">@presentation</p>
+            </div>
+            <a class="text-action" href="#titre-avis">Consulter les avis (@Model.NombreAvis)</a>
+        </div>
+    </section>
+    @if (specifications.Length > 0)
+    {
+        <section class="tech-panel"><h2>Caractéristiques techniques</h2><dl>@foreach (var paire in specifications) { <div><dt>@paire[0]</dt><dd>@paire[1]</dd></div> }</dl></section>
+    }
+    <div class="product-reviews">
+        <partial name="~/Views/Produits/_ListeAvis.cshtml" />
+        <section class="panel p-3 p-md-4 mt-3" aria-labelledby="titre-nouvel-avis">
+            <h2 id="titre-nouvel-avis" class="h4">Donner mon avis</h2>
+            <form asp-controller="Avis" asp-action="Create" asp-route-id="@Model.Produit.Id"
+                  asp-fragment="titre-nouvel-avis" method="post" asp-antiforgery="true">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2" role="alert"></div>
+                <div class="row g-3">
+                    <div class="col-sm-8">
+                        <label asp-for="NouvelAvis.NomAuteur" class="form-label">Votre nom</label>
+                        <input asp-for="NouvelAvis.NomAuteur" class="form-control" autocomplete="name" maxlength="100" required />
+                        <span asp-validation-for="NouvelAvis.NomAuteur" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="NouvelAvis.Note" class="form-label">Note</label>
+                        <select asp-for="NouvelAvis.Note" class="form-select" required>
+                            <option value="">Choisir une note</option>
+                            <option value="1">★ 1 sur 5</option>
+                            <option value="2">★★ 2 sur 5</option>
+                            <option value="3">★★★ 3 sur 5</option>
+                            <option value="4">★★★★ 4 sur 5</option>
+                            <option value="5">★★★★★ 5 sur 5</option>
+                        </select>
+                        <span asp-validation-for="NouvelAvis.Note" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="NouvelAvis.Commentaire" class="form-label">Commentaire</label>
+                        <textarea asp-for="NouvelAvis.Commentaire" class="form-control" rows="4" maxlength="1000" required></textarea>
+                        <span asp-validation-for="NouvelAvis.Commentaire" class="text-danger"></span>
+                    </div>
+                </div>
+                <button class="button mt-3" type="submit">Publier mon avis</button>
+            </form>
+        </section>
+    </div>
+    @if (Model.Produit.IdCategorie.HasValue)
+    {
+        <section class="home-section" data-related="@Url.Action("Index", "Produits", new { mode = "boutique", categorieId = Model.Produit.IdCategorie })" data-current="@Model.Produit.Id">
+            <div class="section-heading"><h2>Dans la même catégorie</h2>
+                <a class="text-action" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique" asp-route-categorieId="@Model.Produit.IdCategorie">Voir la catégorie</a>
+            </div>
+            <div class="product-grid"></div>
+        </section>
+    }
+}

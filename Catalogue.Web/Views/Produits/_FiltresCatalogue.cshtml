@@ -1,0 +1,50 @@
+@using Catalogue.Web.ViewModels
+@model ProduitsIndexViewModel
+@{
+    bool boutique = ViewData["Boutique"] is true;
+    bool filtreActif = ViewData["FiltreActif"] is true;
+}
+
+<form id="filtres" class="@(boutique ? "shop-filters" : "admin-filter")" asp-controller="Produits" asp-action="Index" method="get">
+    @if (boutique)
+    {
+        <input type="hidden" name="mode" value="boutique" />
+    }
+    <div class="filter-fields">
+        <div>
+            <label class="form-label" asp-for="Recherche">Rechercher</label>
+            <input class="form-control" asp-for="Recherche" name="recherche" type="search" placeholder="Nom ou description" />
+            <span class="text-danger small" asp-validation-for="Recherche"></span>
+        </div>
+        <div>
+            <label class="form-label" asp-for="CategorieId">Catégorie</label>
+            <select class="form-select" asp-for="CategorieId" name="categorieId" asp-items="ViewBag.Categories">
+                <option value="">Toutes</option>
+            </select>
+            <span class="text-danger small" asp-validation-for="CategorieId"></span>
+        </div>
+        <div>
+            <label class="form-label" asp-for="Tri">Trier par</label>
+            <select class="form-select" asp-for="Tri" name="tri">
+                <option value="">Nom (A à Z)</option>
+                <option value="nom_desc">Nom (Z à A)</option>
+                <option value="prix_asc">Prix croissant</option>
+                <option value="prix_desc">Prix décroissant</option>
+            </select>
+            <span class="text-danger small" asp-validation-for="Tri"></span>
+        </div>
+        @if (boutique)
+        {
+            <div>
+                <label class="form-label" for="budget">Prix maximum (MAD)</label>
+                <input class="form-control" id="budget" name="budget" type="number" min="0" step="0.01" placeholder="Sans limite" value="@Context.Request.Query["budget"]" />
+            </div>
+        }
+        <button class="button @(boutique ? "" : "button-outline")" type="submit"><partial name="_CircuitIcon" model="@("search")" /> Appliquer</button>
+    </div>
+    @if (filtreActif)
+    {
+        <a class="d-inline-block mt-3 small" asp-controller="Produits" asp-action="Index" asp-route-mode="@(boutique ? "boutique" : null)">Réinitialiser les filtres</a>
+    }
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger mt-3 mb-0"></div>
+</form>

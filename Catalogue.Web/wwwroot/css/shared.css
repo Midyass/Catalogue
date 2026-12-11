@@ -1,0 +1,432 @@
+/* Hallmark · Axone / catalogue de matériel · Manrope, photographies et plans blancs. */
+@font-face {
+  font-family: Manrope;
+  src: url("../fonts/manrope.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  --font: Manrope, "Segoe UI", Arial, sans-serif;
+  --paper: #fff;
+  --ink: #15171c;
+  --muted: #555b65;
+  --line: #dce0e4;
+  --wash: #f4f5f6;
+  --accent: #bb2033;
+  --active: #9b1426;
+  --dark: #17191d;
+  --danger: #ad1f30;
+  --focus: #2265ab;
+  --edge: #858b93;
+  --radius: 7px;
+  --inset: clamp(16px, 3.4vw, 54px);
+  --speed: 150ms;
+  --bs-body-font-family: var(--font);
+  --bs-body-color: var(--ink);
+  --bs-link-color-rgb: 36, 46, 57;
+  --bs-link-hover-color-rgb: 120, 24, 37;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 15px/1.55 var(--font);
+  min-height: 100vh;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+ul {
+  margin-top: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  overflow-wrap: break-word;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.23em;
+}
+img {
+  max-width: 100%;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  transform: translateY(-180%);
+  background: var(--paper);
+  padding: 0.7rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  transform: none;
+}
+.ui-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+.brand-link,
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+.wordmark {
+  gap: 9px;
+  font-size: 30px;
+  letter-spacing: -0.085em;
+  font-weight: 800;
+  line-height: 1;
+}
+.axone-mark {
+  width: 35px;
+  height: 30px;
+  background: var(--accent);
+  clip-path: polygon(
+    0 100%,
+    40% 0,
+    57% 0,
+    20% 100%,
+    0 100%,
+    26% 100%,
+    62% 9%,
+    100% 100%,
+    78% 100%,
+    62% 57%,
+    45% 100%,
+    26% 100%
+  );
+}
+.button,
+.add-small,
+.row-menu,
+.menu-toggle,
+.mobile-toggle,
+.rail-controls button,
+.dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 720;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    background-color var(--speed),
+    color var(--speed),
+    border-color var(--speed);
+}
+.button:hover,
+.add-small:hover {
+  background: var(--active);
+  color: var(--paper);
+}
+.button:active,
+.add-small:active {
+  transform: scale(0.985);
+}
+.button-outline,
+.row-menu,
+.menu-toggle,
+.mobile-toggle,
+.rail-controls button,
+.dialog-close {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.button-outline:hover,
+.row-menu:hover,
+.rail-controls button:hover {
+  background: var(--wash);
+  color: var(--ink);
+  border-color: var(--edge);
+}
+.button-small {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.button-danger {
+  background: var(--danger);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.panel {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.crumbs a {
+  text-decoration: none;
+}
+.crumbs a:hover {
+  text-decoration: underline;
+}
+.form-label,
+.account-fields label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.form-control,
+.form-select {
+  min-height: 42px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  font-size: 14px;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--focus);
+  box-shadow: none;
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.field-validation-error {
+  display: block;
+  color: var(--danger);
+  font-size: 13px;
+}
+.validation-summary-valid {
+  display: none;
+}
+.input-validation-error {
+  border-color: var(--danger);
+}
+.preserve-lines {
+  white-space: pre-line;
+}
+.product-media {
+  --pad: 8%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  min-width: 0;
+  background: white;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.product-media img {
+  position: absolute;
+  inset: var(--pad);
+  width: calc(100% - 2 * var(--pad));
+  height: calc(100% - 2 * var(--pad));
+  object-fit: contain;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+.media-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.product-media:has(img:not([hidden])) .media-placeholder {
+  display: none;
+}
+.empty-state {
+  padding: clamp(26px, 4vw, 56px);
+  text-align: center;
+}
+.empty-state p {
+  color: var(--muted);
+}
+.empty-state h2 {
+  font-size: 20px;
+}
+.badge-soft {
+  display: inline-block;
+  background: var(--wash);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.rating-stars {
+  position: relative;
+  display: inline-block;
+  color: var(--muted);
+  white-space: nowrap;
+  line-height: 1;
+}
+.rating-stars-filled {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: #865812;
+}
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 15px;
+}
+.section-heading h2 {
+  font-size: clamp(21px, 2.1vw, 29px);
+  margin: 0;
+}
+.section-heading > a,
+.text-action {
+  font-size: 13px;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .button:active,
+  .add-small:active {
+    transform: none;
+  }
+}
+
+/* Les masques suivent uniquement les photographies locales créditées. */
+.product-media img[src$="/images/products/apple-airpods-pro.webp"] {
+  mask-image: url("../images/products/masks/apple-airpods-pro.png");
+}
+.product-media img[src$="/images/products/apple-iphone-12-mini.webp"] {
+  mask-image: url("../images/products/masks/apple-iphone-12-mini.png");
+}
+.product-media img[src$="/images/products/apple-macbook-air-m1.webp"] {
+  mask-image: url("../images/products/masks/apple-macbook-air-m1.png");
+}
+.product-media img[src$="/images/products/apple-magic-keyboard-uk.webp"] {
+  mask-image: url("../images/products/masks/apple-magic-keyboard-uk.png");
+}
+.product-media img[src$="/images/products/apple-pencil-2.webp"] {
+  mask-image: url("../images/products/masks/apple-pencil-2.png");
+}
+.product-media img[src$="/images/products/apple-studio-display.webp"] {
+  mask-image: url("../images/products/masks/apple-studio-display.png");
+}
+.product-media img[src$="/images/products/asus-zenbook-ux31e.webp"] {
+  mask-image: url("../images/products/masks/asus-zenbook-ux31e.png");
+}
+.product-media img[src$="/images/products/bose-quietcomfort-35-ii.webp"] {
+  mask-image: url("../images/products/masks/bose-quietcomfort-35-ii.png");
+}
+.product-media img[src$="/images/products/dell-ultrasharp-2405fpw.webp"] {
+  mask-image: url("../images/products/masks/dell-ultrasharp-2405fpw.png");
+}
+.product-media img[src$="/images/products/dell-xps-13-9370.webp"] {
+  mask-image: url("../images/products/masks/dell-xps-13-9370.png");
+}
+.product-media img[src$="/images/products/google-chromecast-3.webp"] {
+  mask-image: url("../images/products/masks/google-chromecast-3.png");
+}
+.product-media img[src$="/images/products/google-pixel-7.webp"] {
+  mask-image: url("../images/products/masks/google-pixel-7.png");
+}
+.product-media img[src$="/images/products/jbl-flip-3.webp"] {
+  mask-image: url("../images/products/masks/jbl-flip-3.png");
+}
+.product-media img[src$="/images/products/lenovo-thinkpad-t480.webp"] {
+  mask-image: url("../images/products/masks/lenovo-thinkpad-t480.png");
+}
+.product-media img[src$="/images/products/lg-flatron-563le.webp"] {
+  mask-image: url("../images/products/masks/lg-flatron-563le.png");
+}
+.product-media img[src$="/images/products/logitech-c922.webp"] {
+  mask-image: url("../images/products/masks/logitech-c922.png");
+}
+.product-media img[src$="/images/products/logitech-g502-proteus-core.webp"] {
+  mask-image: url("../images/products/masks/logitech-g502-proteus-core.png");
+}
+.product-media img[src$="/images/products/logitech-m185.webp"] {
+  mask-image: url("../images/products/masks/logitech-m185.png");
+}
+.product-media
+  img[src$="/images/products/microsoft-natural-keyboard-4000.webp"] {
+  mask-image: url("../images/products/masks/microsoft-natural-keyboard-4000.png");
+}
+.product-media img[src$="/images/products/raspberry-pi-4-model-b.webp"] {
+  mask-image: url("../images/products/masks/raspberry-pi-4-model-b.png");
+}
+.product-media img[src$="/images/products/samsung-galaxy-s10-5g.webp"] {
+  mask-image: url("../images/products/masks/samsung-galaxy-s10-5g.png");
+}
+.product-media img[src$="/images/products/samsung-galaxy-s21-ultra.webp"] {
+  mask-image: url("../images/products/masks/samsung-galaxy-s21-ultra.png");
+}
+.product-media img[src$="/images/products/samsung-syncmaster-sa300.webp"] {
+  mask-image: url("../images/products/masks/samsung-syncmaster-sa300.png");
+}
+.product-media img[src$="/images/products/sony-mdr-7506.webp"] {
+  mask-image: url("../images/products/masks/sony-mdr-7506.png");
+}

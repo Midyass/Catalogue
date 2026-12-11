@@ -1,0 +1,43 @@
+@model Catalogue.Data.Models.Produit
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="edit-grid">
+    <section class="panel edit-section" aria-labelledby="titre-donnees-produit">
+        <h2 id="titre-donnees-produit">Fiche catalogue</h2>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Name">Nom du produit</label>
+            <input class="form-control" asp-for="Name" />
+            <span class="text-danger small" asp-validation-for="Name"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Description">Description</label>
+            <textarea class="form-control" asp-for="Description" rows="5"></textarea>
+            <span class="text-danger small" asp-validation-for="Description"></span>
+        </div>
+        <div class="row gy-3">
+            <div class="col-sm-5">
+                <label class="form-label" asp-for="Prix">Prix</label>
+                <input class="form-control" asp-for="Prix" inputmode="decimal" />
+                <span class="text-danger small" asp-validation-for="Prix"></span>
+            </div>
+            <div class="col-sm-7">
+                <label class="form-label" asp-for="IdCategorie">Catégorie</label>
+                <select class="form-select" asp-for="IdCategorie" asp-items="ViewBag.Categories">
+                    <option value="">Choisir une catégorie</option>
+                </select>
+                <span class="text-danger small" asp-validation-for="IdCategorie"></span>
+            </div>
+        </div>
+    </section>
+    <section class="panel edit-section" aria-labelledby="titre-image-produit">
+        <h2 id="titre-image-produit">Photographie</h2>
+        <div class="product-media">
+            <span class="media-placeholder"><partial name="_CircuitIcon" model="@("photo")" /><span>Aperçu de l’image</span></span>
+            <img alt="Aperçu de l’image du produit" decoding="async" referrerpolicy="no-referrer" data-image-preview hidden />
+        </div>
+        <label class="form-label" asp-for="Image">Adresse de l’image (facultatif)</label>
+        <input class="form-control" asp-for="Image" aria-describedby="aide-image" data-image-address />
+        <span class="form-text" id="aide-image">Utilisez une adresse Web ou le chemin d’une image existante.</span>
+        <span class="text-danger small" asp-validation-for="Image"></span>
+    </section>
+</div>

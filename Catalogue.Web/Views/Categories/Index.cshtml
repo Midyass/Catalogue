@@ -1,0 +1,56 @@
+@model IReadOnlyList<Catalogue.Data.Models.Categorie>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Catégories";
+}
+<header class="admin-heading">
+    <div>
+        <h1>Catégories</h1>
+        <p>Familles proposées en boutique et nombre de fiches associées.</p>
+    </div>
+    <a class="button" asp-controller="Categories" asp-action="Create"><partial name="_CircuitIcon" model="@("plus")" /> Ajouter une catégorie</a>
+</header>
+<section class="panel admin-workspace" aria-label="Liste des catégories">
+    <p class="admin-result-count">@Model.Count @(Model.Count == 1 ? "catégorie" : "catégories")</p>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <h2 class="h5">Aucune catégorie</h2>
+            <p>Ajoutez une catégorie pour organiser vos produits.</p>
+        </div>
+    }
+    else
+    {
+        <table class="admin-table admin-table-categories" role="table" data-category-summary="@Url.Action("Index", "Produits", new { vue = "synthese" })">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th scope="col" role="columnheader">Nom</th>
+                    <th scope="col" role="columnheader">Produits</th>
+                    <th scope="col" role="columnheader" class="table-end"><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody role="rowgroup">
+                @foreach (var categorie in Model)
+                {
+                    <tr role="row">
+                        <th scope="row" role="rowheader"><span class="family-mark" aria-hidden="true"><partial name="_CircuitIcon" model="@("category")" /></span><a asp-controller="Produits" asp-action="Index" asp-route-categorieId="@categorie.Id">@categorie.Name</a></th>
+                        <td role="cell"><a data-category-total="@categorie.Id" asp-controller="Produits" asp-action="Index" asp-route-categorieId="@categorie.Id" aria-label="Produits de la catégorie @categorie.Name">Voir les produits</a></td>
+                        <td role="cell" class="actions-cell">
+                            <div class="dropdown">
+                                <button class="row-menu" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions pour @categorie.Name">
+                                    <partial name="_CircuitIcon" model="@("more")" />
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" asp-controller="Produits" asp-action="Index" asp-route-categorieId="@categorie.Id">Voir la catégorie</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Categories" asp-action="Edit" asp-route-id="@categorie.Id">Modifier</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item danger-link" asp-controller="Categories" asp-action="Delete" asp-route-id="@categorie.Id">Supprimer</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>

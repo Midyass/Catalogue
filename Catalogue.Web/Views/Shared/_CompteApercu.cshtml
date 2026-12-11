@@ -1,0 +1,22 @@
+<dialog class="shop-dialog" id="compte" aria-labelledby="compte-titre">
+    <div class="dialog-heading">
+        <partial name="_AxoneBrand" />
+        <button class="dialog-close" type="button" data-close aria-label="Fermer">×</button>
+    </div>
+    <h2 id="compte-titre">Connexion</h2>
+    <p class="mt-2">Espace client en démonstration. Utilisez une adresse et un mot de passe fictifs.</p>
+    <div class="account-fields">
+        <label for="compte-email">Adresse e-mail</label>
+        <input id="compte-email" class="form-control" type="email" autocomplete="off" placeholder="exemple@domaine.fr" />
+        <label for="compte-secret">Mot de passe</label>
+        <div class="password-field">
+            <input id="compte-secret" class="form-control" type="password" autocomplete="off" />
+            <button type="button" data-password aria-controls="compte-secret" aria-pressed="false">Afficher</button>
+        </div>
+        <label class="remember-choice"><input type="checkbox" /> Se souvenir de moi</label>
+        <button class="button" type="button" data-account-message="La connexion sera disponible dans une prochaine version.">Se connecter</button>
+        <button class="cart-text-button" type="button" data-account-message="La récupération du mot de passe sera disponible avec les comptes clients.">Mot de passe oublié ?</button>
+        <p class="preview-message" role="status"></p>
+        <a class="text-action" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Retour à la boutique</a>
+    </div>
+</dialog>

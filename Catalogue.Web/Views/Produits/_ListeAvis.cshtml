@@ -1,0 +1,38 @@
+@using Catalogue.Web.ViewModels
+@model ProduitDetailsViewModel
+@{
+    bool gestion = ViewData["Gestion"] is true;
+    var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+}
+<section aria-labelledby="titre-avis">
+    <h2 id="titre-avis" class="h4">Avis <span class="badge-soft">@Model.NombreAvis</span></h2>
+    @if (Model.Moyenne is double moyenne)
+    {
+        <p class="product-rating"><partial name="_Etoiles" model="Model.Moyenne" /> <span>Note moyenne @moyenne.ToString("0.0", formatFr) / 5</span></p>
+    }
+
+    @if (Model.Avis.Count == 0)
+    {
+        <div class="panel empty-state"><p>Aucun avis pour le moment.</p></div>
+    }
+    else
+    {
+        foreach (var avis in Model.Avis)
+        {
+            <article class="panel review-card p-3 mb-2">
+                <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                    <div>
+                        <h3 class="h6 mb-1">@avis.NomAuteur</h3>
+                        <time class="small text-secondary" datetime="@avis.DatePublication.ToString("s")">@avis.DatePublication.ToString("dd/MM/yyyy HH:mm", formatFr)</time>
+                    </div>
+                    <span class="badge-soft">@avis.Note / 5</span>
+                </div>
+                <p class="preserve-lines mb-0">@avis.Commentaire</p>
+                @if (gestion)
+                {
+                    <a class="danger-link d-inline-block mt-2" asp-controller="Avis" asp-action="Delete" asp-route-id="@avis.Id">Supprimer l’avis</a>
+                }
+            </article>
+        }
+    }
+</section>

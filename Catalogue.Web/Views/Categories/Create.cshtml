@@ -1,0 +1,19 @@
+@model Catalogue.Data.Models.Categorie
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Ajouter une catégorie";
+}
+<header class="form-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="admin-form admin-form-compact" asp-controller="Categories" asp-action="Create" method="post" asp-antiforgery="true">
+    <section class="panel edit-section" aria-labelledby="titre-informations-categorie">
+        <h2 id="titre-informations-categorie">Informations de la catégorie</h2>
+        <partial name="_ChampsCategorie" />
+    </section>
+    <div class="form-actions">
+        <a class="button button-outline" asp-controller="Categories" asp-action="Index">Annuler</a>
+        <button class="button" type="submit">Enregistrer</button>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

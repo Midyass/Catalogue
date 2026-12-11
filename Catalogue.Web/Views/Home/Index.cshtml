@@ -1,8 +1,21 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+@{ ViewData["Title"] = "PC gaming et matériel esport"; }
+<div data-home-collection="@Url.Action("Index","Produits",new { mode="boutique" })">
+    <section class="arena-hero">
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+        <div class="arena-copy"><h1>Montez en <br />puissance.</h1>
+            <p>PC gamer, composants et périphériques pour votre prochain setup.</p>
+            <a class="button" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Voir la boutique <partial name="_CircuitIcon" model="@("arrow")" /></a>
+        </div><div class="arena-product" data-cover><img src="~/images/hardware-banner.webp" alt="Intérieur d’un PC gaming" /></div>
+    </section>
+    <section class="home-section" id="categories"><div class="section-heading"><h2>Explorer par catégorie</h2></div>
+        <nav class="gear-categories" data-home-categories aria-label="Catégories"><a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Toutes les catégories</a></nav></section>
+    @foreach (var item in new[] { ("pc","PC gamer"), ("setup","Setups complets"), ("mouse","Souris gaming"), ("keyboard","Claviers gaming"), ("monitor","Écrans gaming"), ("parts","Composants PC"), ("gear","Équipement esport") })
+    {
+        <section class="home-section" data-shelf="@item.Item1" hidden><div class="section-heading"><h2>@item.Item2</h2><div class="rail-controls">
+            <button type="button" data-direction="-1" aria-controls="rail-@item.Item1" aria-label="Produits précédents">←</button>
+            <button type="button" data-direction="1" aria-controls="rail-@item.Item1" aria-label="Produits suivants">→</button></div></div>
+            <div class="collection-rail" id="rail-@item.Item1" role="region" aria-label="@item.Item2" tabindex="0"></div></section>
+    }
+    <section class="home-section brand-directory" id="marques" hidden><div class="section-heading"><h2>Nos marques</h2></div><nav data-brands aria-label="Marques disponibles"></nav></section>
+    <p data-collection-status role="status"></p>
 </div>

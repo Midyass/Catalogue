@@ -1,0 +1,49 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    bool accueil = controller == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index";
+    int quantite = PanierSession.Lire(Context.Session).Sum(l => l.Quantite);
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Axone</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/shared.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/shop.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/gaming.css" asp-append-version="true" />
+</head>
+<body class="shop-site">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="store-head">
+        <div class="utility"><div class="shop-wrap"><span>PC gaming &amp; esport</span><span>Maroc <i aria-hidden="true"></i> Prix en MAD</span></div></div>
+        <div class="shop-wrap masthead">
+            <a class="brand-link" asp-controller="Home" asp-action="Index" aria-label="Axone, accueil"><partial name="_AxoneBrand" /></a>
+            <form class="header-search" asp-controller="Produits" asp-action="Index" method="get" role="search">
+                <input type="hidden" name="mode" value="boutique" />
+                <input type="search" name="recherche" value="@Context.Request.Query["recherche"]" aria-label="Rechercher un produit" placeholder="Rechercher un produit, une marque…" />
+                <button type="submit" aria-label="Lancer la recherche"><partial name="_CircuitIcon" model="@("search")" /></button>
+            </form>
+            <div class="head-actions">
+                <button class="account-trigger" type="button" data-dialog="compte" aria-label="Connexion" aria-haspopup="dialog"><partial name="_CircuitIcon" model="@("account")" /><span>Connexion</span></button>
+                <a class="shop-cart-link" asp-controller="Panier" asp-action="Index" aria-label="Panier, @quantite articles"><partial name="_CircuitIcon" model="@("cart")" /><span>Panier</span><b class="cart-count">@quantite</b></a>
+                <button type="button" class="mobile-toggle" data-shop-toggle aria-controls="shop-menu" aria-expanded="false" aria-label="Menu"><partial name="_CircuitIcon" model="@("menu")" /></button>
+            </div>
+        </div>
+        <nav class="store-nav" id="shop-menu" aria-label="Navigation de la boutique"><div class="shop-wrap">
+            <a asp-controller="Home" asp-action="Index" aria-current="@(accueil ? "page" : null)">Accueil</a>
+            <a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique" aria-current="@(controller == "Produits" ? "page" : null)">Boutique</a>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="categories">Catégories</a>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="marques">Marques</a>
+        </div></nav>
+    </header>
+    <main id="contenu" class="shop-wrap shop-main">@RenderBody()</main>
+    <footer class="shop-footer"><div class="shop-wrap footer-grid">
+        <div><a class="brand-link" asp-controller="Home" asp-action="Index"><partial name="_AxoneBrand" /></a><p>PC gaming, composants et périphériques au Maroc.</p></div>
+        <nav aria-label="Boutique"><strong>Boutique</strong><a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Tous les produits</a><a asp-controller="Panier" asp-action="Index">Mon panier</a></nav>
+        <nav aria-label="Informations"><strong>Informations</strong><a asp-controller="Home" asp-action="Privacy">Confidentialité</a><a href="~/images/products/credits.html">Crédits photos</a></nav>
+    </div><div class="shop-wrap footer-bottom">© @DateTime.Now.Year Axone <span>Maroc / MAD</span></div></footer>
+    <partial name="_CompteApercu" /><partial name="_CatalogueScripts" />
+    <script src="~/js/shop.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body></html>

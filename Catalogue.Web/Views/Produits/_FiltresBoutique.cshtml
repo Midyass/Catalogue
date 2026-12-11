@@ -1,0 +1,15 @@
+@model Catalogue.Web.ViewModels.ProduitsIndexViewModel
+<form class="shop-filters" id="filtres" asp-controller="Produits" asp-action="Index" method="get">
+    <input type="hidden" name="mode" value="boutique" />
+    <label>Rechercher<input asp-for="Recherche" class="form-control" type="search" name="recherche" placeholder="Nom ou modèle" /></label>
+    <label>Catégorie<select asp-for="CategorieId" asp-items="ViewBag.Categories" class="form-select" name="categorieId"><option value="">Toutes</option></select></label>
+    <label>Marque<select class="form-select" name="marque"><option value="">Toutes</option></select></label>
+    <fieldset><legend>Prix en MAD</legend><div class="bounds"><label>Minimum<input class="form-control" name="minimum" type="number" min="0" step="0.01" /></label><label>Maximum<input class="form-control" id="budget" name="budget" type="number" min="0" step="0.01" /></label></div></fieldset>
+    <label>Trier par<select asp-for="Tri" class="form-select" name="tri">
+        <option value="">Nom (A à Z)</option>
+        <option value="nom_desc">Nom (Z à A)</option>
+        <option value="prix_asc">Prix croissant</option>
+        <option value="prix_desc">Prix décroissant</option>
+    </select></label>
+    <button class="button" type="submit">Appliquer</button><button type="reset" class="button button-outline">Effacer les filtres</button>
+</form>

@@ -1,0 +1,8 @@
+@model Catalogue.Data.Models.Categorie
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="mb-4">
+    <label class="form-label" asp-for="Name">Nom de la catégorie</label>
+    <input class="form-control" asp-for="Name" />
+    <span class="text-danger small" asp-validation-for="Name"></span>
+</div>

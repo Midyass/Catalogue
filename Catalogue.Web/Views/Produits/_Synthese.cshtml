@@ -1,0 +1,59 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Catalogue.Web.ViewModels
+@model ProduitsIndexViewModel
+@{
+    var produits = Model.Produits;
+    var categories = ((IEnumerable<SelectListItem>)ViewBag.Categories).ToList();
+    var groupes = produits.ToLookup(p => p.IdCategorie?.ToString());
+    string Prix(double prix) => prix.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("fr-FR")) + " MAD";
+    var tranches = new[] { ("Moins de 500", 0d, 500d), ("500 à < 1 500", 500d, 1500d), ("1 500 à < 4 000", 1500d, 4000d), ("4 000 et plus", 4000d, double.PositiveInfinity) };
+    var valeurs = tranches.Select(t => produits.Count(p => p.Prix >= t.Item2 && p.Prix < t.Item3)).ToArray();
+    var marques = produits.Select(p => (p.Description ?? "").Split('\n').FirstOrDefault(l => l.StartsWith("Marque : ", StringComparison.OrdinalIgnoreCase))?.Substring(9).Trim())
+        .Where(m => !string.IsNullOrWhiteSpace(m)).GroupBy(m => m).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).Take(6).ToArray();
+    var maxTranche = Math.Max(1, valeurs.Max());
+    var extremes = new[] { (Label: "Prix minimum", Produit: produits.MinBy(p => p.Prix)), (Label: "Prix maximum", Produit: produits.MaxBy(p => p.Prix)) };
+}
+<header class="admin-heading"><div><h1>Vue d’ensemble</h1><p>Assortiment et prix de la boutique.</p></div>
+    <a class="button" asp-controller="Produits" asp-action="Create"><partial name="_CircuitIcon" model="@("plus")" /> Ajouter un produit</a></header>
+<dl class="metrics">
+    <div><dt>Produits</dt><dd>@produits.Count</dd></div><div><dt>Catégories</dt><dd>@categories.Count</dd></div>
+    <div><dt>Prix moyen</dt><dd>@(produits.Any() ? Prix(produits.Average(p => p.Prix)) : "—")</dd></div>
+    @foreach (var (label, produit) in extremes)
+    {
+        <div><dt>@label</dt><dd>@(produit == null ? "—" : Prix(produit.Prix))
+            @if (produit != null)
+            {
+                <a asp-action="Details" asp-controller="Produits" asp-route-id="@produit.Id" asp-route-mode="gestion">@produit.Name</a>
+            }
+        </dd></div>
+    }
+</dl>
+<div class="dashboard-grid">
+    <section class="panel chart-panel"><div class="section-heading"><h2>Produits par catégorie</h2><a asp-controller="Categories" asp-action="Index">Gérer</a></div>
+        @foreach (var c in categories) {
+            int n = groupes[c.Value].Count();
+            <a class="dist-row" data-category-key="@c.Value" data-count="@n" asp-controller="Produits" asp-action="Index" asp-route-categorieId="@c.Value">
+                <span>@c.Text</span><progress aria-label="Part du catalogue" value="@n" max="@Math.Max(1,produits.Count)"></progress><b>@n</b>
+            </a>
+        }
+        @if (groupes[null].Any()) { <p>Sans catégorie : @groupes[null].Count()</p> }
+        @if (!categories.Any()) { <p>Aucune catégorie.</p> }
+    </section>
+    <section class="panel chart-panel"><div class="section-heading"><h2>Répartition des prix</h2><span>MAD</span></div>
+        <div class="histogram">
+            @for(int i = 0; i < tranches.Length; i++){
+                <div class="hist-bin"><div class="hist-track"><span style="height:@((int)Math.Round(valeurs[i] * 100d / maxTranche))%"></span></div><b>@valeurs[i]</b><small>@tranches[i].Item1</small></div>
+            }
+        </div>
+        @if (marques.Length > 0) {
+            <div class="section-heading mt-4"><h2>Marques les plus représentées</h2></div>
+            @foreach (var groupe in marques) {
+                <div class="dist-row"><span>@groupe.Key</span><progress aria-label="Nombre de produits" max="@marques[0].Count()" value="@groupe.Count()"></progress><b>@groupe.Count()</b></div>
+            }
+        }
+    </section>
+</div>
+<section class="panel admin-workspace"><div class="section-heading table-title"><h2>Fiches produit</h2><a asp-controller="Produits" asp-action="Index">Voir tout</a></div>
+    @if (produits.Any()) { <partial name="_TableProduits" model="produits.OrderByDescending(p => p.Id).Take(5).ToList()" /> }
+    else { <p class="empty-state">Le catalogue est vide.</p> }
+</section>

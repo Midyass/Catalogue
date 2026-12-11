@@ -1,0 +1,29 @@
+@model Catalogue.Data.Models.Avis
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Supprimer l’avis";
+}
+<header class="form-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="admin-form admin-form-compact" asp-controller="Avis" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post" asp-antiforgery="true">
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+    <div class="panel admin-confirm">
+        <span class="confirm-icon"><partial name="_CircuitIcon" model="@("warning")" /></span>
+        <div>
+            <p class="mb-0">Cet avis sera retiré définitivement de la fiche du produit.</p>
+            <dl class="confirm-data">
+                <dt>Auteur</dt>
+                <dd>@Model.NomAuteur</dd>
+                <dt>Note</dt>
+                <dd>@Model.Note / 5</dd>
+                <dt>Commentaire</dt>
+                <dd class="preserve-lines">@Model.Commentaire</dd>
+                <dt>Date de publication</dt>
+                <dd>@Model.DatePublication.ToString("dd/MM/yyyy HH:mm")</dd>
+            </dl>
+        </div>
+    </div>
+    <div class="form-actions">
+        <a class="button button-outline" asp-controller="Produits" asp-action="Details" asp-route-id="@Model.ProduitId" asp-route-mode="gestion">Annuler</a>
+        <button class="button button-danger" type="submit">Supprimer</button>
+    </div>
+</form>
