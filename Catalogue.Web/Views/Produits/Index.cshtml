@@ -27,8 +27,7 @@
         <a asp-controller="Home" asp-action="Index">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Boutique</span>
     </nav>
     <header class="shop-heading editorial-grid">
-        <h1>La boutique</h1>
-        <p>Informatique, audio et accessoires pour composer votre équipement.</p>
+        <h1>Boutique gaming</h1>
     </header>
     <nav id="univers" class="category-rail" aria-label="Catégories du catalogue">
         <a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique" asp-route-recherche="@Model.Recherche"
@@ -43,13 +42,14 @@
             }
         }
     </nav>
-    <div>
-        <details class="catalogue-options" open>
-            <summary>Filtres et tri</summary>
-            <partial name="_FiltresCatalogue" />
-        </details>
+    <div class="catalog-shell">
+        <aside class="catalog-filter" aria-label="Filtres et tri">
+            <h2>Filtres et tri</h2>
+            <partial name="_FiltresBoutique" />
+        </aside>
         <section class="shop-results" aria-label="Produits du catalogue">
-            <p class="results-count">@resultatsPage.Count @resultats</p>
+            <button hidden type="button" class="button button-outline catalog-trigger" data-dialog="filtres-mobile" aria-haspopup="dialog"><partial name="_CircuitIcon" model="@("sliders")" /> Filtres et tri</button>
+            <div class="filter-chips" aria-label="Filtres actifs"></div><p class="results-count" role="status">@resultatsPage.Count @resultats</p>
             @if (resultatsPage.Count == 0)
             {
                 <div class="panel empty-state">
@@ -68,8 +68,12 @@
                     }
                 </div>
             }
+        <div class="empty-state dynamic-empty" hidden><h2>Aucun produit</h2><p>Modifiez un filtre ou essayez un autre modèle.</p><button type="reset" form="filtres" class="button button-outline">Effacer les filtres</button></div>
         </section>
     </div>
+    <dialog id="filtres-mobile" class="shop-dialog filter-dialog" aria-labelledby="filtres-titre">
+        <div class="dialog-heading"><h2 id="filtres-titre">Filtres et tri</h2><button class="dialog-close" type="button" data-close aria-label="Fermer">×</button></div>
+    </dialog>
 }
 else if (tableau && !filtreActif)
 {

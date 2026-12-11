@@ -6,7 +6,7 @@
 <header class="admin-heading">
     <div>
         <h1>Catégories</h1>
-        <p>Organisez les produits dans les catégories proposées en boutique.</p>
+        <p>Familles proposées en boutique et nombre de fiches associées.</p>
     </div>
     <a class="button" asp-controller="Categories" asp-action="Create"><partial name="_CircuitIcon" model="@("plus")" /> Ajouter une catégorie</a>
 </header>
@@ -33,7 +33,7 @@
                 @foreach (var categorie in Model)
                 {
                     <tr role="row">
-                        <th scope="row" role="rowheader"><a asp-controller="Produits" asp-action="Index" asp-route-categorieId="@categorie.Id">@categorie.Name</a></th>
+                        <th scope="row" role="rowheader"><span class="family-mark" aria-hidden="true"><partial name="_CircuitIcon" model="@("category")" /></span><a asp-controller="Produits" asp-action="Index" asp-route-categorieId="@categorie.Id">@categorie.Name</a></th>
                         <td role="cell"><a data-category-total="@categorie.Id" asp-controller="Produits" asp-action="Index" asp-route-categorieId="@categorie.Id" aria-label="Produits de la catégorie @categorie.Name">Voir les produits</a></td>
                         <td role="cell" class="actions-cell">
                             <div class="dropdown">

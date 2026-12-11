@@ -1,33 +1,31 @@
-# Circuit
+# Axone Gaming
 
-Circuit présente du matériel informatique, mobile et audio en français. L’acheteur doit pouvoir passer d’une famille de produits à une fiche, puis au panier. Circuit Gestion aide à trouver et modifier une référence.
+Axone est une boutique marocaine de matériel pour PC de jeu. Le parcours commence dans `/Home`. La boutique se trouve dans `/Produits?mode=boutique` et la vue d’ensemble de la gestion dans `/Produits?vue=synthese`. La route par défaut du projet de cours ouvre la gestion des produits.
 
-## Direction visuelle
+## Identité et mise en page
 
-La référence DJI du répertoire Awesome Design MD inspire la place accordée à la photographie de produit. Circuit conserve son propre signe, ses photos locales et son accent terre cuite. Le grand visuel d’accueil illustre un usage. Seules les photos issues des fiches représentent un article proposé.
+La boutique utilise Manrope, hébergée localement, un fond blanc, du bleu cobalt `#2349B6` pour les actions et une barre de navigation bleu nuit `#162640`. La couverture associe le nom, le prix et la photographie d’une carte graphique de la base. Les fiches gardent leurs références constructeur en entier et présentent les prix en MAD au format français. Le contrôle d’achat précise « Ajouter au panier ».
 
-Référence de conception : [DJI dans Awesome Design MD](https://getdesign.md/dji/design-md).
+L’accueil regroupe les familles par usage. Chaque catégorie disponible a un lien vers son assortiment. Les collections se parcourent par défilement natif, au clavier, au toucher ou avec les flèches. Une famille qui ne contient qu’un article présente une fiche horizontale avec photo, prix et bouton. Sur ordinateur, ce format laisse aussi lire le descriptif et les principales caractéristiques. Le répertoire des marques se construit avec les produits disponibles.
 
-## Fondations
+## Photographies
 
-| Élément | Boutique | Gestion |
-| --- | --- | --- |
-| Surfaces | Ivoire #f8f7f3, blanc pour les photos, encre #232321 en couverture | Fond gris clair #f3f5f7, panneaux blancs, navigation bleu nuit #182637 |
-| Actions | Terre cuite #a93620, survol #832816 | Bleu #234a75, survol #183653 |
-| Texte | Encre #191918, secondaire #555853 | Ardoise #1a2432, secondaire #526073 |
-| Typographie | Bahnschrift pour les titres, Aptos ou Segoe UI pour la lecture | Police de lecture, chiffres tabulaires pour les prix et les indicateurs |
-| Mesures | Trame de 12 colonnes, largeur plafonnée à 84 rem, retraits fluides | Barre latérale de 14,5 rem et zone de travail fluide |
+Chaque fiche pointe vers un fichier WebP local de 1 060 × 1 060 px dans `Catalogue.Web/wwwroot/images/products/`. Le fond blanc, les marges et le cadrage sont harmonisés. Les photos de Noctua et de Sandberg proviennent de leurs supports promotionnels. Les autres crédits indiquent l’auteur et la licence de la photo sur Wikimedia Commons. Les montages des configurations utilisent uniquement des photographies des éléments indiqués dans la fiche. Le moniteur KTC est photographié de dos sur son bras VESA. Le catalogue conserve ses dimensions à l’ouverture et pendant le chargement des images. [Crédits détaillés](Catalogue.Web/wwwroot/images/products/credits.html)
 
-Les variables de shared.css règlent les espacements par pas de 8 px, les rayons de 6 et 10 px et les transitions de 160 ms. Les styles de chaque interface restent dans shop.css et admin.css.
+## Catalogue et interactions
 
-## Composants
+La description commence par une présentation, puis peut inclure une caractéristique par ligne au format `Marque : PNY` ou `Mémoire : 16 Go GDDR7`. Razor affiche les lignes structurées dans un tableau et continue d’afficher les anciennes descriptions libres. La marque vient du texte de la fiche ou d’un préfixe constructeur connu. Les lignes dont le tarif est indicatif le précisent dans la description.
 
-- L’en-tête propose la recherche par nom ou description, la boutique, le compte de démonstration et le nombre d’unités dans le panier. Sur téléphone, la navigation se replie et le panier reste accessible.
-- Une carte présente une photographie cadrée en entier, la catégorie, le nom, le prix en MAD, les avis et deux actions distinctes. Le choix éditorial de l’accueil échantillonne les catégories présentes. La collection défile au doigt, au clavier ou avec ses flèches.
-- Les champs ont un libellé visible ou accessible, un contour de focus et des erreurs à proximité. Les boutons principaux sont pleins. Les actions secondaires sont bordées. Le rouge est réservé aux erreurs et aux confirmations de suppression.
-- Le tableau de bord utilise des comptages et prix du catalogue complet. Les barres ont un libellé et une valeur numérique. Les tables se réorganisent sur téléphone et conservent leurs actions.
-- Les interactions privilégient le défilement natif, le focus immédiat et les transitions courtes. Les préférences de mouvement réduit sont respectées.
+Les filtres combinent le texte, la catégorie, la marque et les bornes de prix sur les fiches rendues par l’action existante. Le tri propose les deux sens pour le nom et le prix. Les critères actifs figurent dans le fragment de l’URL pour permettre le partage et le rechargement. La gestion mobile réutilise les mêmes champs dans une boîte de dialogue. Le produit, le panier et les raccourcis vers la fiche restent de vrais liens ou formulaires MVC.
 
-## Données et périmètre de démonstration
+Les boutons ont un état de focus visible. Les flèches apparaissent quand la collection déborde et l’animation de défilement respecte la préférence de mouvement réduit. La fenêtre de connexion est une maquette locale. Elle efface les champs à la fermeture. Le panier continue d’utiliser la session du projet.
 
-Le panier utilise la session MVC existante et ses prix calculés côté serveur. Les aperçus de connexion, de récupération de mot de passe et de commande sont locaux à la page. Ils ne recueillent aucun identifiant et ne créent aucune commande. Les produits ne disposent ni de date d’ajout ni de suivi de stock. L’accueil et la gestion identifient donc les sélections par catégorie ou par nom.
+## Administration
+
+La navigation de gestion reste accessible sur petit écran. Les indicateurs reprennent les produits et catégories du modèle de la vue, les prix extrêmes et moyens, la répartition par prix et catégorie, ainsi que les six marques les plus représentées. Les tables associent la miniature et le nom du produit aux commandes de consultation, modification et suppression. Les formulaires conservent les liaisons MVC et la validation du projet.
+
+## Références de conception
+
+La navigation par familles et les configurations s’inspirent de [NextLevel PC](https://nextlevelpc.ma/) et [SetupGame](https://setupgame.ma/). Les références de périphériques et la présentation des prix en dirhams s’appuient sur [Elhaj4Gaming](https://elhaj4gaming.ma/), [Innoland](https://innoland.ma/) et [UltraPC](https://www.ultrapc.ma/). La présentation du matériel sur fond clair prend pour référence [DJI dans Awesome Design MD](https://getdesign.md/dji/design-md).
+
+La barre latérale et les actions des listes reprennent des principes de [Shopify Admin](https://help.shopify.com/en/manual/shopify-admin), [Linear](https://linear.app/) et [shadcn/ui](https://ui.shadcn.com/examples/dashboard). La vérification visuelle a porté sur la lisibilité des photos, le cadrage de la couverture et les collections courtes. La vérification des interactions a porté sur le focus, le défilement, le redimensionnement et les commandes tactiles.

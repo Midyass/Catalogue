@@ -1,30 +1,17 @@
 @using Catalogue.Web.ViewModels
+@using System.Globalization
 @model ProduitVitrineViewModel
-@{
-    var produit = Model.Produit;
-    var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
-}
-<article class="product-card" data-id="@produit.Id" data-category="@produit.IdCategorie">
-    <a asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id">
-        <partial name="_ProductImage" model="produit" />
-        <div class="product-card-body">
-            <p class="product-category">@produit.Categorie?.Name</p>
-            <h2 class="product-card-name">@produit.Name</h2>
-            <p class="product-card-price">@produit.Prix.ToString("N2", formatFr)&nbsp;MAD</p>
-        </div>
-    </a>
-    <div class="product-card-actions">
-        <p class="product-rating">
-            <partial name="_Etoiles" model="Model.Moyenne" />
-            <span>@Model.NombreAvis avis</span>
-        </p>
-        <form asp-controller="Panier" asp-action="Ajouter" method="post" asp-antiforgery="true">
-            <input type="hidden" name="produitId" value="@produit.Id" />
-            <input type="hidden" name="quantite" value="1" />
-            <button class="button button-outline button-small" type="submit" aria-label="Ajouter @produit.Name au panier">
-                <partial name="_CircuitIcon" model="@("cart")" /> <span>Ajouter<span class="card-add-label"> au panier</span></span>
-            </button>
-        </form>
-        <a class="card-details" asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id" aria-label="Voir la fiche de @produit.Name">Voir la fiche</a>
+@{ var p = Model.Produit; }
+<article class="product-card" data-id="@p.Id" data-category="@p.IdCategorie" data-family-name="@p.Categorie?.Name" data-price="@p.Prix.ToString(CultureInfo.InvariantCulture)">
+    <a class="card-photo" asp-controller="Produits" asp-action="Details" asp-route-id="@p.Id" aria-label="Fiche de @p.Name"><partial name="_ProductImage" model="p" /></a>
+    <div class="card-copy"><div class="card-meta"><partial name="_MarqueProduit" model="p" /><span class="product-category">@p.Categorie?.Name</span></div>
+        <h3 class="product-card-name"><a asp-controller="Produits" asp-action="Details" asp-route-id="@p.Id">@p.Name</a></h3>
+        <template class="card-description">@p.Description</template>
+        @if (Model.NombreAvis > 0) { <p class="product-rating"><partial name="_Etoiles" model="Model.Moyenne" /> @Model.NombreAvis avis</p> }
+        <p class="product-card-price">@p.Prix.ToString("N2", CultureInfo.GetCultureInfo("fr-FR")) <small>MAD</small></p>
     </div>
+    <form class="product-card-actions" asp-controller="Panier" asp-action="Ajouter" method="post" asp-antiforgery="true">
+        <input type="hidden" name="produitId" value="@p.Id" /><input type="hidden" name="quantite" value="1" />
+        <button class="purchase" type="submit" aria-label="Ajouter @p.Name au panier"><partial name="_CircuitIcon" model="@("cart")" /> Ajouter au panier</button>
+    </form>
 </article>

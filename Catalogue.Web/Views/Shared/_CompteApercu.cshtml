@@ -1,9 +1,10 @@
 <dialog class="shop-dialog" id="compte" aria-labelledby="compte-titre">
     <div class="dialog-heading">
-        <h2 id="compte-titre">Mon compte</h2>
+        <partial name="_AxoneBrand" />
         <button class="dialog-close" type="button" data-close aria-label="Fermer">×</button>
     </div>
-    <p>Aperçu de la connexion. Utilisez des données fictives. Les saisies restent sur cette page.</p>
+    <h2 id="compte-titre">Connexion</h2>
+    <p class="mt-2">Espace client en démonstration. Utilisez une adresse et un mot de passe fictifs.</p>
     <div class="account-fields">
         <label for="compte-email">Adresse e-mail</label>
         <input id="compte-email" class="form-control" type="email" autocomplete="off" placeholder="exemple@domaine.fr" />

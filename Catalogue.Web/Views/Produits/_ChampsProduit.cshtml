@@ -3,7 +3,7 @@
 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 <div class="edit-grid">
     <section class="panel edit-section" aria-labelledby="titre-donnees-produit">
-        <h2 id="titre-donnees-produit">Informations du produit</h2>
+        <h2 id="titre-donnees-produit">Fiche catalogue</h2>
         <div class="mb-3">
             <label class="form-label" asp-for="Name">Nom du produit</label>
             <input class="form-control" asp-for="Name" />
@@ -30,7 +30,7 @@
         </div>
     </section>
     <section class="panel edit-section" aria-labelledby="titre-image-produit">
-        <h2 id="titre-image-produit">Image du produit</h2>
+        <h2 id="titre-image-produit">Photographie</h2>
         <div class="product-media">
             <span class="media-placeholder"><partial name="_CircuitIcon" model="@("photo")" /><span>Aperçu de l’image</span></span>
             <img alt="Aperçu de l’image du produit" decoding="async" referrerpolicy="no-referrer" data-image-preview hidden />

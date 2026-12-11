@@ -1,0 +1,7 @@
+@model Catalogue.Data.Models.Produit
+@{
+    var ligne = Model.Description?.Split('\n').FirstOrDefault(v => v.StartsWith("Marque :", StringComparison.OrdinalIgnoreCase));
+    var prefixes = new[] { "Attack Shark", "Logitech G", "Fractal Design", "Cooler Master", "ASUS", "MSI", "AMD", "Intel", "Corsair", "Kingston", "HyperX", "Samsung", "Razer", "AOC", "Sony", "Keychron", "Noctua", "Gigabyte", "SteelSeries", "Microsoft", "8BitDo", "ATK", "VXE" };
+    string? marque = ligne == null ? prefixes.FirstOrDefault(m => Model.Name.Equals(m,StringComparison.OrdinalIgnoreCase) || Model.Name.StartsWith(m+" ",StringComparison.OrdinalIgnoreCase)) : ligne.Substring(ligne.IndexOf(':')+1).Trim();
+}
+@if (!string.IsNullOrWhiteSpace(marque)) { <span class="maker">@marque</span> }

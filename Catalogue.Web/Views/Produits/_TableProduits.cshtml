@@ -18,7 +18,7 @@
                 <th scope="row" role="rowheader">
                     <div class="table-product">
                         <partial name="_ProductImage" model="produit" />
-                        <a asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id" asp-route-mode="gestion">@produit.Name</a>
+                        <div><a asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id" asp-route-mode="gestion">@produit.Name</a><small><partial name="_MarqueProduit" model="produit" /> · Réf. @produit.Id</small></div>
                     </div>
                 </th>
                 <td role="cell"><span class="badge-soft">@(produit.Categorie?.Name ?? "Sans catégorie")</span></td>

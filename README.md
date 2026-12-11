@@ -1,6 +1,6 @@
-# Circuit — Catalogue MVC
+# Axone — Catalogue MVC
 
-Boutique et interface de gestion en français, réalisées avec ASP.NET Core MVC et SQL Server. Le jeu de démonstration contient 24 produits répartis dans six catégories, avec leurs descriptions, prix en MAD et photos locales.
+Boutique et interface de gestion en français, réalisées avec ASP.NET Core MVC et SQL Server. Le jeu de démonstration contient 65 produits gaming répartis dans 18 catégories, avec leurs descriptions, prix en MAD et photos locales.
 
 ## Préparer la démonstration sous Windows
 

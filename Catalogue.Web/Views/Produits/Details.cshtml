@@ -6,6 +6,9 @@
     Layout = gestion ? "_AdminLayout" : "_ShopLayout";
     ViewData["Title"] = Model.Produit.Name;
     ViewData["Gestion"] = gestion;
+    var lignes = (Model.Produit.Description ?? "").Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+    var specifications = lignes.Where(l => l.IndexOf(" : ", StringComparison.Ordinal) > 0).Select(l => l.Split(" : ", 2)).ToArray();
+    var presentation = string.Join("\n", lignes.Where(l => !l.Contains(" : ")));
     var formatFr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
 }
 
@@ -38,7 +41,7 @@ else
         <a asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Catalogue</a><span aria-hidden="true">/</span>
         <span aria-current="page">@Model.Produit.Name</span>
     </nav>
-    <section class="shop-product editorial-grid" aria-labelledby="titre-produit">
+    <section class="shop-product" aria-labelledby="titre-produit">
         <partial name="_ProductImage" model="Model.Produit" />
         <div class="shop-product-info">
             @if (Model.Produit.Categorie != null)
@@ -46,16 +49,12 @@ else
                 <a class="badge-soft" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique"
                    asp-route-categorieId="@Model.Produit.Categorie.Id">@Model.Produit.Categorie.Name</a>
             }
-            <h1 id="titre-produit">@Model.Produit.Name</h1>
-            <p class="product-rating">
+            <partial name="_MarqueProduit" model="Model.Produit" /><h1 id="titre-produit">@Model.Produit.Name</h1>
+            @if (Model.NombreAvis > 0) { <p class="product-rating">
                 <partial name="_Etoiles" model="Model.Moyenne" />
                 <a href="#titre-avis">@Model.NombreAvis avis</a>
-            </p>
+            </p> }
             <p class="shop-price">@Model.Produit.Prix.ToString("N2", formatFr)&nbsp;MAD</p>
-            <div class="product-description">
-                <h2>Description</h2>
-                <p class="preserve-lines mb-0">@Model.Produit.Description</p>
-            </div>
             <form class="product-cart-form" asp-controller="Panier" asp-action="Ajouter" method="post" asp-antiforgery="true">
                 <input type="hidden" name="produitId" value="@Model.Produit.Id" />
                 <label class="form-label" for="quantite-produit">Quantité</label>
@@ -69,9 +68,16 @@ else
                     <button class="button" type="submit"><partial name="_CircuitIcon" model="@("cart")" /> Ajouter au panier</button>
                 </div>
             </form>
-            <a class="text-action" asp-controller="Produits" asp-action="Index" asp-route-mode="boutique">Retour au catalogue</a>
+            <div class="product-description">
+                <h2>Description</h2><p class="preserve-lines mb-0">@presentation</p>
+            </div>
+            <a class="text-action" href="#titre-avis">Consulter les avis (@Model.NombreAvis)</a>
         </div>
     </section>
+    @if (specifications.Length > 0)
+    {
+        <section class="tech-panel"><h2>Caractéristiques techniques</h2><dl>@foreach (var paire in specifications) { <div><dt>@paire[0]</dt><dd>@paire[1]</dd></div> }</dl></section>
+    }
     <div class="product-reviews">
         <partial name="~/Views/Produits/_ListeAvis.cshtml" />
     </div>

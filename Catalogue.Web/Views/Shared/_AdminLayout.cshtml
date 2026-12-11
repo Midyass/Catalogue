@@ -12,21 +12,25 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@titre · Circuit Gestion</title>
+    <title>@titre · Axone Gestion</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/shared.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 </head>
 <body class="admin-site">
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <aside id="admin-menu" class="admin-sidebar" aria-label="Navigation de gestion">
-        <a class="admin-brand" asp-controller="Produits" asp-action="Index" asp-route-vue="synthese">
-            <span class="admin-symbol"><partial name="_CircuitIcon" model="@("brand")" /></span>
-            <span>Circuit Gestion<small>Administration du catalogue</small></span>
-        </a>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="console-bar">
+    <button class="menu-toggle" type="button" data-admin-toggle aria-controls="admin-menu" aria-label="Menu de gestion"><partial name="_CircuitIcon" model="@("panel")" /></button>
+    <a class="brand-link" asp-controller="Produits" asp-action="Index" asp-route-vue="synthese"><partial name="_AxoneBrand" /></a>
+    <span class="workspace-caption">Gestion du catalogue</span>
+    <a class="store-exit" asp-controller="Home" asp-action="Index">Voir la boutique <partial name="_CircuitIcon" model="@("external")" /></a>
+</header>
+<div class="console-grid">
+    <aside class="admin-sidebar" id="admin-menu" aria-label="Administration">
+        <div class="workspace-id"><span class="workspace-icon"><partial name="_CircuitIcon" model="@("product")" /></span><div><strong>Axone Maroc</strong><small>Espace de gestion</small></div></div>
         <nav aria-label="Sections de gestion" class="admin-nav">
             <a asp-controller="Produits" asp-action="Index" asp-route-vue="synthese" class="@(synthese ? "is-active" : null)" aria-current="@(synthese ? "page" : null)">
-                <partial name="_CircuitIcon" model="@("panel")" /> Vue d’ensemble
+                <partial name="_CircuitIcon" model="@("chart")" /> Vue d’ensemble
             </a>
             <a asp-controller="Produits" asp-action="Index" class="@(!categories && !synthese ? "is-active" : null)" aria-current="@(!categories && !synthese ? "true" : null)">
                 <partial name="_CircuitIcon" model="@("product")" /> Produits
@@ -35,14 +39,12 @@
                 <partial name="_CircuitIcon" model="@("category")" /> Catégories
             </a>
         </nav>
+
+        <a class="side-store" asp-controller="Home" asp-action="Index"><partial name="_CircuitIcon" model="@("external")" /> Voir la boutique</a>
+        <div class="side-profile"><partial name="_CircuitIcon" model="@("account")" /><span>Profil de démonstration</span></div>
     </aside>
-    <div class="admin-frame">
-        <header class="admin-topbar">
-            <div class="admin-wrap admin-topbar-inner">
-                <button class="menu-toggle" type="button" data-admin-toggle aria-controls="admin-menu" aria-label="Afficher ou masquer le menu de gestion">
-                    <partial name="_CircuitIcon" model="@("panel")" />
-                </button>
-                <nav class="crumbs" aria-label="Fil d’Ariane">
+    <main id="contenu" class="admin-content">
+        <nav class="crumbs" aria-label="Fil d’Ariane">
                     <a asp-controller="Produits" asp-action="Index" asp-route-vue="synthese">Gestion</a><span aria-hidden="true">/</span>
                     @if (action == "Index")
                     {
@@ -54,20 +56,10 @@
                         <span aria-current="page">@(avis ? "Avis" : titre)</span>
                     }
                 </nav>
-                <a class="button button-outline button-small" asp-controller="Home" asp-action="Index">Voir la boutique <partial name="_CircuitIcon" model="@("external")" /></a>
-                <span class="admin-account" aria-label="Profil de démonstration" title="Profil de démonstration"><partial name="_CircuitIcon" model="@("account")" /></span>
-            </div>
-        </header>
-        <main id="contenu" class="admin-wrap admin-content">
-            @if (TempData["Message"] is string message)
-            {
-                <div class="alert alert-success" role="status">@message</div>
-            }
-            @RenderBody()
-        </main>
-    </div>
-    <partial name="_CatalogueScripts" />
-    <script src="~/js/admin.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
-</html>
+        @if (TempData["Message"] is string message) { <div class="alert alert-success" role="status">@message</div> }
+        @RenderBody()
+    </main>
+</div>
+<partial name="_CatalogueScripts" /><script src="~/js/admin.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body></html>
